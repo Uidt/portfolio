@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f1221;
+color:white;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+/* Animated Background Glow */
+body::before{
+content:"";
+position:fixed;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#6a5cff40,transparent 70%);
+top:-200px;
+left:-200px;
+animation:moveGlow 10s infinite alternate;
+z-index:-1;
+}
+
+@keyframes moveGlow{
+to{transform:translate(400px,300px);}
+}
+
+/* HERO */
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+opacity:0;
+animation:fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn{
+to{opacity:1;}
+}
+
+header h1{
+font-size:60px;
+background:linear-gradient(90deg,#6a5cff,#00c6ff,#6a5cff);
+background-size:200%;
+-webkit-background-clip:text;
+color:transparent;
+animation:gradientMove 4s linear infinite;
+}
+
+@keyframes gradientMove{
+to{background-position:200%;}
+}
+
+.typing{
+margin-top:15px;
+font-size:20px;
+color:#aaa;
+height:30px;
+}
+
+.btn{
+margin-top:30px;
+padding:14px 35px;
+border-radius:50px;
+border:none;
+cursor:pointer;
+color:white;
+font-weight:500;
+background:linear-gradient(90deg,#6a5cff,#00c6ff);
+position:relative;
+overflow:hidden;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 30px rgba(106,92,255,0.4);
+}
+
+/* Sections */
+section{
+padding:100px 10%;
+text-align:center;
+opacity:0;
+transform:translateY(40px);
+transition:0.8s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h2{
+margin-bottom:50px;
+font-size:35px;
+color:#6a5cff;
+}
+
+.about p{
+max-width:700px;
+margin:auto;
+color:#bbb;
+line-height:1.8;
+}
+
+.work-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.work-card{
+background:#151934;
+padding:35px;
+border-radius:25px;
+transition:0.4s;
+}
+
+.work-card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 40px #6a5cff55;
+}
+
+.work-card a{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+border-radius:30px;
+background:linear-gradient(90deg,#6a5cff,#00c6ff);
+color:white;
+text-decoration:none;
+position:relative;
+overflow:hidden;
+transition:0.3s;
+}
+
+.contact a{
+display:block;
+margin:12px;
+color:#00c6ff;
+text-decoration:none;
+font-size:18px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:#11142a;
+color:#777;
+}
+
+/* Ripple */
+.ripple{
+position:absolute;
+border-radius:50%;
+transform:scale(0);
+animation:ripple-animation 0.6s linear;
+background:rgba(255,255,255,0.5);
+}
+
+@keyframes ripple-animation{
+to{
+transform:scale(4);
+opacity:0;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Akash Kashyap</h1>
+<div class="typing" id="typing"></div>
+<button class="btn" onclick="scrollToWork()">Explore My Work</button>
+</header>
+
+<section class="about">
+<h2>About Me</h2>
+<p>
+I build aesthetic, high-performance and modern digital experiences.
+From websites to applications and cinematic edits,
+I focus on smooth interaction and premium UI.
+</p>
+</section>
+
+<section id="work">
+<h2>Work Samples</h2>
+
+<div class="work-container">
+
+<div class="work-card">
+<h3>E-Commerce Demo</h3>
+<p>Modern animated marketplace demo website.</p>
+<a href="ecommerce.html" target="_blank">View Demo</a>
+</div>
+
+<div class="work-card">
+<h3>Video Projects</h3>
+<p>Cinematic edits & creative reels.</p>
+<a href="Nextvideos.html">View Projects</a>
+</div>
+
+<div class="work-card">
+<h3>App Development</h3>
+<p>Web & Android applications.</p>
+<a href="Appdevelopment.html">View Projects</a>
+</div>
+
+</div>
+</section>
+
+<section class="contact">
+<h2>Contact</h2>
+<a href="akash20090929@gmail.com">📧 akash20090929@gmail.com</a>
+<a href="https://www.instagram.com/maddoie_emo/" target="_blank">📸 Instagram</a>
+<a href="https://wa.me/919540085240" target="_blank">💬 WhatsApp</a>
+</section>
+
+<footer>
+© 2026 Akash Kashyap
+</footer>
+
+<script>
+
+/* Typing Effect */
+const texts=["Website Developer","Video Editor","App Developer"];
+let count=0;
+let index=0;
+let currentText="";
+let letter="";
+
+(function type(){
+if(count===texts.length){count=0;}
+currentText=texts[count];
+letter=currentText.slice(0,++index);
+document.getElementById("typing").textContent=letter;
+if(letter.length===currentText.length){
+setTimeout(()=>{index=0;count++;},1000);
+}else{
+setTimeout(type,80);
+}
+})();
+
+/* Scroll Reveal */
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+const top=window.scrollY;
+const offset=sec.offsetTop-500;
+if(top>offset){
+sec.classList.add("show");
+}
+});
+});
+
+/* Smooth Scroll */
+function scrollToWork(){
+document.getElementById("work").scrollIntoView({behavior:"smooth"});
+}
+
+/* Ripple */
+document.querySelectorAll(".btn,.work-card a").forEach(button=>{
+button.addEventListener("click",function(e){
+const circle=document.createElement("span");
+const diameter=Math.max(this.clientWidth,this.clientHeight);
+const radius=diameter/2;
+circle.style.width=circle.style.height=`${diameter}px`;
+circle.style.left=`${e.clientX-this.getBoundingClientRect().left-radius}px`;
+circle.style.top=`${e.clientY-this.getBoundingClientRect().top-radius}px`;
+circle.classList.add("ripple");
+const ripple=this.getElementsByClassName("ripple")[0];
+if(ripple){ripple.remove();}
+this.appendChild(circle);
+});
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Development | Akash</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+        body { background:#0f1221; color:white; display:flex; justify-content:center; align-items:center; min-height:100vh; padding:20px; }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: #151934;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid #6a5cff33;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        h1 { font-size: 28px; margin-bottom: 20px; color: #6a5cff; }
+        p { color: #bbb; line-height: 1.6; margin-bottom: 30px; }
+
+        .form-group { text-align: left; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #00c6ff; font-size: 14px; }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #0f1221;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, textarea:focus { border-color: #6a5cff; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg,#6a5cff,#00c6ff);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(106,92,255,0.4); }
+
+        .back-link { display: inline-block; margin-top: 20px; color: #777; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>App Development</h1>
+    <p>I haven't built any public apps yet. However, if you're looking for a custom application for your business or project, I'm ready to build it for you!</p>
+    
+    <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+    </div>
+
+    <div class="form-group">
+        <label>App Idea/Requirements</label>
+        <textarea id="message" rows="4" placeholder="Briefly describe the app you want..."></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="sendToWhatsApp()">Send Message via WhatsApp</button>
+    
+    <br>
+    <a href="index.html" class="back-link">← Back to Portfolio</a>
+</div>
+
+<script>
+    function sendToWhatsApp() {
+        // Yahan apna WhatsApp number daalye (Country code ke saath, bina '+' ke)
+        const phoneNumber = "919540085240"; 
+
+        const name = document.getElementById('name').value;
+        const message = document.getElementById('message').value;
+
+        if(name === "" || message === "") {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        // WhatsApp message format
+        const text = `Hello Akash, I saw your portfolio. %0A%0A*Name:* ${name}%0A*App Requirement:* ${message}`;
+        
+        // Open WhatsApp
+        const url = `https://wa.me/${phoneNumber}?text=${text}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>

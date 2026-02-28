@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Home | Minimalist Decor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --beige: #faf9f6;
+            --dark: #1a1a1a;
+            --accent: #8c7851;
+            --white: #ffffff;
+            --gray: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body { background-color: var(--beige); color: var(--dark); overflow-x: hidden; }
+
+        /* Navbar */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        
+        .nav-links a { text-decoration: none; color: var(--dark); margin: 0 15px; font-size: 0.9rem; text-transform: uppercase; }
+
+        .cart-icon { cursor: pointer; position: relative; font-size: 0.9rem; font-weight: 600; text-transform: uppercase;}
+        .cart-count {
+            position: absolute; top: -10px; right: -18px;
+            background: var(--accent); color: white;
+            border-radius: 50%; padding: 2px 6px; font-size: 0.7rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background-color: #f0eadd;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 3rem; font-weight: 300; margin-bottom: 15px; color: var(--dark); letter-spacing: -1px;}
+        .hero p { font-size: 1.1rem; color: #555; max-width: 600px; margin-bottom: 30px;}
+        .hero-btn { 
+            padding: 12px 30px; background: var(--dark); color: white; 
+            text-decoration: none; border-radius: 30px; text-transform: uppercase; 
+            font-size: 0.8rem; letter-spacing: 1px; transition: 0.3s;
+        }
+        .hero-btn:hover { background: var(--accent); }
+
+        /* Product Grid */
+        .container { padding: 60px 8%; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-weight: 400; font-size: 1.8rem; letter-spacing: 1px;}
+        .section-header p { color: #777; margin-top: 10px; }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--white); border-radius: 8px; overflow: hidden;
+            transition: 0.3s; border: 1px solid #f0f0f0;
+        }
+
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.03); }
+
+        /* Image Container to ensure perfect fit */
+        .img-container {
+            width: 100%; height: 320px; /* Fixed height for all images */
+            overflow: hidden; background-color: #f5f5f5; /* Fallback color */
+        }
+
+        .product-card img { 
+            width: 100%; height: 100%; 
+            object-fit: cover; /* Crucial: Images fill container without stretching */
+            object-position: center;
+            transition: 0.5s;
+        }
+        
+        .product-card:hover img { transform: scale(1.05); }
+
+        .info { padding: 20px; text-align: center; }
+        .info h3 { font-weight: 400; font-size: 1rem; margin-bottom: 8px; color: var(--dark); }
+        .info p { color: var(--accent); font-weight: 600; font-size: 1.1rem; margin-bottom: 18px; }
+
+        .add-btn {
+            width: 100%; padding: 12px; border: 1px solid var(--dark);
+            background: var(--white); color: var(--dark);
+            cursor: pointer; transition: 0.3s; text-transform: uppercase; 
+            letter-spacing: 1px; font-size: 0.8rem; font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .add-btn:hover { background: var(--dark); color: white; }
+
+        /* Footer */
+        footer {
+            background: var(--white); padding: 50px 8%;
+            border-top: 1px solid #eee; text-align: center; color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Notification Toast */
+        #toast {
+            position: fixed; bottom: 20px; right: 20px;
+            background: rgba(0,0,0,0.8); color: white; padding: 12px 25px;
+            border-radius: 4px; display: none; z-index: 2000; font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AURA.</div>
+        <div class="nav-links">
+            <a href="#">New</a>
+            <a href="#">Decor</a>
+            <a href="#">Furniture</a>
+        </div>
+        <div class="cart-icon" onclick="alert('Cart function coming soon!')">
+            CART <span id="count">0</span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Art of Living</h1>
+        <p>Discover minimalist design objects that bring calm to your sanctuary.</p>
+        <a href="#shop" class="hero-btn">Shop Collection</a>
+    </section>
+
+    <div class="container" id="shop">
+        <div class="section-header">
+            <h2>The Essentials</h2>
+            <p>Handpicked pieces for a modern home</p>
+        </div>
+        
+        <div class="grid" id="product-grid">
+            </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Aura Home Technologies. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">Aesthetic design by AI.</p>
+    </footer>
+
+    <div id="toast">Item added to cart!</div>
+
+    <script>
+        // High Quality, Matched Aesthetic Images from Unsplash
+        const products = [
+            { id: 1, name: "Minimal Ceramic Vase", price: "₹2,500", img: "data:image/webp;base64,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" },
+            { id: 2, name: "Oak Wood Stool", price: "₹6,900", img: "https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=600&auto=format&fit=crop" },
+            { id: 3, name: "Nordic Glass Carafe", price: "₹1,800", img: "data:image/webp;base64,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" },
+            { id: 4, name: "Abstract Line Art", price: "₹3,200", img: "https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=600&auto=format&fit=crop" },
+            { id: 5, name: "Handwoven Cotton Throw", price: "₹4,100", img: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR5PSoQ-pcuEzp1K1OLU9iA2ReZ4XcE25ccajusWWgxsM5c-t2LYHmWiMNepUa3XAnrcKsBeNo54nXyW0SfR_RQ8F1IXRVzEM5A7nj0_NQ&usqp=CAc" },
+            { id: 6, name: "Black Matte Kettle", price: "₹8,500", img: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQQjcmL3EFIef-VZdkpMocyxswMt40QdzFYS1KZvnsd7Y9raUosO9_dnkoR3lNEs2VNcfvXjqY7ILd5IRdjKUanIqD-xDBwOQ" }
+        ];
+
+        let cartCount = 0;
+
+        const grid = document.getElementById('product-grid');
+        const countDisplay = document.getElementById('count');
+        const toast = document.getElementById('toast');
+
+        // Render Products
+        products.forEach(p => {
+            grid.innerHTML += `
+                <div class="product-card">
+                    <div class="img-container">
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+                    <div class="info">
+                        <h3>${p.name}</h3>
+                        <p>${p.price}</p>
+                        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        function addToCart() {
+            cartCount++;
+            countDisplay.innerText = cartCount;
+            countDisplay.style.display = 'inline'; // Show count
+            
+            // Show Toast
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2000);
+        }
+    </script>
+</body>
+</html>
